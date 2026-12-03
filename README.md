@@ -1,6 +1,6 @@
 # Agenda de Estudos
 
-Projeto acadêmico full stack para organizar **disciplinas** e **tarefas de estudo**, com um CRUD completo para cada entidade. O backend em TypeScript já está implementado; o aplicativo Expo ainda será desenvolvido.
+Projeto acadêmico full stack para organizar **disciplinas** e **tarefas de estudo**, com um CRUD completo para cada entidade. A API em TypeScript/PostgreSQL e o aplicativo Expo em TypeScript estão implementados; falta validar o fluxo completo em um dispositivo conectado ao backend.
 
 ## Documentação
 
@@ -11,7 +11,7 @@ Projeto acadêmico full stack para organizar **disciplinas** e **tarefas de estu
 
 ## Pastas de implementação
 
-- [front/](front/README.md): futuro aplicativo React Native com Expo e TypeScript.
+- [front/](front/README.md): aplicativo React Native com Expo e TypeScript.
 - [backend/](backend/README.md): API Node.js com Express, PostgreSQL e TypeScript, organizada em camadas.
 
 A entrega final terá **dois repositórios GitHub separados**, um para `front/` e outro para `backend/`. O backend usa o PostgreSQL local configurado em `backend/.env`.

@@ -30,15 +30,20 @@ Marque cada tarefa quando for concluída e atualize os documentos afetados pela 
 
 ## 3. Frontend em Expo
 
-- [ ] Iniciar o projeto React Native com Expo e TypeScript.
-- [ ] Configurar a URL da API para emulador ou dispositivo.
-- [ ] Criar a navegação entre disciplinas e tarefas.
-- [ ] Criar lista e formulário de disciplinas.
-- [ ] Criar lista e formulário de tarefas, incluindo seleção de disciplina.
-- [ ] Integrar cadastro, listagem, edição e exclusão das duas entidades com a API.
-- [ ] Mostrar carregamento, erros, lista vazia e confirmação antes de excluir.
+- [x] Iniciar o projeto React Native com Expo e TypeScript.
+- [x] Adicionar configuração da URL da API por `EXPO_PUBLIC_API_URL`.
+- [x] Preencher `front/.env` para uso no Chrome neste PC.
+- [ ] Ajustar `front/.env` para o endereço acessível pelo emulador ou celular quando for testá-lo.
+- [x] Criar a navegação entre disciplinas e tarefas.
+- [x] Criar lista e formulário de disciplinas.
+- [x] Criar lista e formulário de tarefas, incluindo seleção de disciplina.
+- [x] Integrar cadastro, listagem, edição e exclusão das duas entidades com a API.
+- [x] Mostrar carregamento, erros, lista vazia e confirmação antes de excluir.
+- [x] Verificar os tipos e gerar o bundle Android.
+- [x] Adicionar suporte web para abrir o aplicativo no Chrome.
+- [x] Verificar a tela inicial no Chrome com a API local.
 - [ ] Testar os fluxos no aplicativo.
-- [ ] Atualizar [frontend.md](frontend.md), [projeto.md](projeto.md) e o README do frontend com os comandos reais.
+- [x] Atualizar [frontend.md](frontend.md), [projeto.md](projeto.md) e o README do frontend com os comandos reais.
 
 ## 4. Integração e revisão
 

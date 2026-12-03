@@ -11,7 +11,7 @@ O aplicativo móvel foi implementado em **React Native, Expo e TypeScript**. Ele
 | `front/App.tsx` | Carregar dados, controlar a navegação e executar as ações dos CRUDs. |
 | `front/src/navigation/` | Alternar entre as abas de tarefas e disciplinas e representar as rotas de formulário. |
 | `front/src/screens/` | Listas e formulários de ambas as entidades. |
-| `front/src/components/` | Botões, campos, mensagens, estados vazios e tema visual. |
+| `front/src/components/` | Botões, campos, modal de ações, estados vazios e paleta rosa. |
 | `front/src/services/api.ts` | Fazer requisições HTTP e converter falhas em mensagens legíveis. |
 | `front/src/types/` | Definir tipos das entidades e dados enviados à API. |
 
@@ -24,7 +24,7 @@ O aplicativo móvel foi implementado em **React Native, Expo e TypeScript**. Ele
 | Lista de disciplinas | Ver disciplinas e quantidade de tarefas, atualizar lista, abrir cadastro e edição, excluir. |
 | Formulário de disciplina | Informar nome e descrição; cadastrar ou editar. |
 
-O aplicativo pede confirmação antes de excluir. Se a API retornar `409` ao excluir uma disciplina com tarefas, a mensagem aparece na lista. Os formulários verificam campos obrigatórios e formato de prazo; a API faz a validação final. As listas mostram carregamento, erro e estado vazio, além de mensagens após operações bem-sucedidas.
+O título **Agenda de estudos** aparece na barra superior, acima das telas. O dashboard de tarefas mantém seus indicadores sem repetir esse título. Após cadastrar ou editar, o aplicativo mostra um modal de sucesso. A exclusão pede confirmação em um modal próprio, com opções **Cancelar** e **Excluir**; após concluir, aparece um modal de sucesso. Se a API retornar `409` ao excluir uma disciplina com tarefas, o motivo aparece em um modal de erro. Os formulários verificam campos obrigatórios e formato de prazo; a API faz a validação final. As listas mostram carregamento, erro de carregamento e estado vazio.
 
 ## Integração com a API
 
@@ -34,4 +34,4 @@ Os IDs da API são UUIDs em `string`: `_id` identifica um registro e `disciplina
 
 ## Verificação e pendências
 
-A checagem TypeScript e a geração dos bundles Android e web passaram. A tela inicial foi renderizada no Chrome e a API local respondeu com `200`. Ainda falta executar os fluxos completos no navegador, Expo Go ou emulador. O [README do frontend](../front/README.md) contém os passos de execução.
+Os dois CRUDs e a persistência passaram no roteiro manual anterior. Após a mudança de paleta e modais, ainda é necessário conferir novamente as ações no Chrome e no Expo Go ou emulador Android. O roteiro atualizado, com resultados esperados, está em [plano.md](plano.md#roteiro-manual-de-integração). O [README do frontend](../front/README.md) explica como iniciar o aplicativo.

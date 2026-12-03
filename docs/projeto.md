@@ -2,15 +2,15 @@
 
 ## Objetivo
 
-**Agenda de Estudos** será um aplicativo móvel para organizar disciplinas e tarefas de estudo. O usuário poderá cadastrar, listar, editar e excluir registros das duas entidades. O aplicativo consumirá uma API, responsável por validar e persistir os dados no PostgreSQL.
+**Agenda de Estudos** é um aplicativo móvel para organizar disciplinas e tarefas de estudo. O usuário pode cadastrar, listar, editar e excluir registros das duas entidades. O aplicativo consome uma API que valida e persiste os dados no PostgreSQL.
 
 ## Requisitos da atividade
 
 - Frontend em React Native com Expo.
 - Backend com API consumida pelo aplicativo.
-- CRUD completo de pelo menos uma entidade; este projeto terá **dois CRUDs**.
+- CRUD completo de pelo menos uma entidade; este projeto implementa **dois CRUDs**.
 - Dados salvos no backend.
-- Entrega em dois repositórios GitHub separados, cada um com README explicando como executar sua parte.
+- O enunciado fornecido inicialmente pede dois repositórios GitHub separados. A entrega planejada nesta versão usa **um repositório** com `front/`, `backend/`, `docs/` e READMEs para cada parte, conforme a decisão atual do projeto.
 
 ## Entidades e relação
 
@@ -19,16 +19,16 @@
 | Disciplina | Nome e descrição | Cadastrar, listar, editar e excluir |
 | Tarefa de estudo | Título, descrição, prazo, estado de conclusão e disciplina | Cadastrar, listar, editar e excluir |
 
-Cada tarefa pertencerá a uma disciplina existente. Para manter essa relação, a API deverá impedir a exclusão de uma disciplina que ainda possua tarefas vinculadas e informar o motivo ao aplicativo.
+Cada tarefa pertence a uma disciplina existente. Para manter essa relação, a API impede a exclusão de uma disciplina que ainda possua tarefas vinculadas e informa o motivo ao aplicativo.
 
 ## Escopo da primeira versão
 
 - Telas de lista e formulário para as duas entidades.
-- Mensagens de carregamento, erro e confirmação de exclusão.
+- Mensagens de carregamento e erro; modais para sucesso de cadastro e edição, confirmação e resultado de exclusão.
 - Sem login ou cadastro de usuários.
 - Persistência no PostgreSQL, inclusive após fechar e abrir o aplicativo.
 
-## Tecnologias planejadas
+## Tecnologias
 
 | Parte | Tecnologias |
 | --- | --- |
@@ -40,9 +40,9 @@ Cada tarefa pertencerá a uma disciplina existente. Para manter essa relação, 
 
 - `docs/`: planejamento do projeto, plano de tarefas e documentos específicos de cada parte.
 - `front/`: aplicativo Expo em TypeScript com listas e formulários dos dois CRUDs.
-- `backend/`: API em TypeScript com as camadas `routes`, `controllers`, `dto`, `services`, `repositories` e `models`.
+- `backend/`: API em TypeScript com as camadas `routes`, `controllers`, `dto`, `services`, `repositories` e `types`.
 
-**Estado atual:** backend e frontend implementados. O backend passa nos testes HTTP com repositórios em memória; o frontend passa na checagem TypeScript e na geração do bundle Android. Falta conferir a persistência no PostgreSQL local e executar os fluxos no Expo Go ou emulador. As próximas atualizações serão registradas aqui conforme cada etapa for concluída.
+**Estado atual:** backend e frontend implementados. Os dois CRUDs, a persistência e o uso no Chrome e no Expo Go ou emulador passaram no roteiro manual anterior. O frontend agora tem barra superior, paleta rosa e modais próprios; falta repetir a verificação visual e dos modais após essa alteração. A entrega está planejada em um repositório único.
 
 ## Evolução
 
@@ -51,3 +51,4 @@ Cada tarefa pertencerá a uma disciplina existente. Para manter essa relação, 
 - **2026-12-03:** persistência migrada para PostgreSQL, mantendo as rotas; IDs passam a usar UUID. Adicionado esquema SQL e comando para preparar as tabelas.
 - **2026-12-03:** frontend Expo em TypeScript implementado com telas dos dois CRUDs, navegação, serviço de API e estados de interface.
 - **2026-12-03:** suporte web do Expo habilitado; tela inicial aberta no Chrome com a API local conectada.
+- **2026-12-03:** roteiro manual dos dois CRUDs e da persistência concluído; frontend atualizado com barra superior, paleta rosa e modais para ações.

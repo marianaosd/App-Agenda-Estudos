@@ -1,5 +1,5 @@
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { ActionButton, EmptyState, ErrorBanner, SuccessBanner } from '../components/Ui';
+import { ActionButton, EmptyState, ErrorBanner } from '../components/Ui';
 import { colors } from '../components/theme';
 import type { Disciplina, Tarefa } from '../types/entities';
 
@@ -8,7 +8,6 @@ export function DisciplinasScreen({
   tarefas,
   loading,
   error,
-  notice,
   busyId,
   onRefresh,
   onCreate,
@@ -19,7 +18,6 @@ export function DisciplinasScreen({
   tarefas: Tarefa[];
   loading: boolean;
   error: string | null;
-  notice: string | null;
   busyId: string | null;
   onRefresh: () => void;
   onCreate: () => void;
@@ -48,7 +46,6 @@ export function DisciplinasScreen({
       </View>
 
       {error ? <ErrorBanner message={error} onRetry={onRefresh} /> : null}
-      {notice ? <SuccessBanner message={notice} /> : null}
 
       {loading && disciplinas.length === 0 ? (
         <ActivityIndicator size="large" color={colors.primary} style={styles.loading} />
@@ -97,7 +94,7 @@ const styles = StyleSheet.create({
   subtitle: { color: colors.muted, fontSize: 15, lineHeight: 22 },
   summary: { backgroundColor: colors.surface, borderRadius: 20, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
   summaryIcon: { width: 44, height: 44, borderRadius: 13, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center' },
-  summaryIconText: { color: '#9A621B', fontSize: 22, fontWeight: '800' },
+  summaryIconText: { color: colors.primary, fontSize: 22, fontWeight: '800' },
   summaryCopy: { flex: 1, gap: 2 },
   summaryNumber: { color: colors.ink, fontSize: 15, fontWeight: '800' },
   summaryText: { color: colors.muted, fontSize: 12 },

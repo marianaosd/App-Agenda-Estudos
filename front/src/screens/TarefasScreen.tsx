@@ -1,5 +1,5 @@
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { ActionButton, EmptyState, ErrorBanner, SuccessBanner } from '../components/Ui';
+import { ActionButton, EmptyState, ErrorBanner } from '../components/Ui';
 import { colors } from '../components/theme';
 import type { Disciplina, Tarefa } from '../types/entities';
 
@@ -14,7 +14,6 @@ export function TarefasScreen({
   disciplinas,
   loading,
   error,
-  notice,
   busyId,
   onRefresh,
   onCreate,
@@ -26,7 +25,6 @@ export function TarefasScreen({
   disciplinas: Disciplina[];
   loading: boolean;
   error: string | null;
-  notice: string | null;
   busyId: string | null;
   onRefresh: () => void;
   onCreate: () => void;
@@ -44,7 +42,6 @@ export function TarefasScreen({
       refreshControl={<RefreshControl refreshing={loading} onRefresh={onRefresh} tintColor={colors.primary} />}
     >
       <View style={styles.hero}>
-        <Text style={styles.eyebrow}>AGENDA DE ESTUDOS</Text>
         <Text style={styles.title}>Seu estudo, em dia.</Text>
         <Text style={styles.subtitle}>Organize o que precisa fazer e acompanhe o que já concluiu.</Text>
         <View style={styles.stats}>
@@ -68,7 +65,6 @@ export function TarefasScreen({
       </View>
 
       {error ? <ErrorBanner message={error} onRetry={onRefresh} /> : null}
-      {notice ? <SuccessBanner message={notice} /> : null}
 
       {loading && tarefas.length === 0 ? (
         <ActivityIndicator size="large" color={colors.primary} style={styles.loading} />
@@ -118,14 +114,13 @@ export function TarefasScreen({
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
   content: { padding: 20, paddingTop: 22, paddingBottom: 32, gap: 20 },
-  hero: { backgroundColor: colors.ink, borderRadius: 24, padding: 24, gap: 10 },
-  eyebrow: { color: colors.accent, fontSize: 11, fontWeight: '800', letterSpacing: 2 },
+  hero: { backgroundColor: '#7B254C', borderRadius: 24, padding: 24, gap: 10 },
   title: { color: colors.white, fontSize: 29, fontWeight: '800', lineHeight: 36 },
-  subtitle: { color: '#D6DFE6', fontSize: 14, lineHeight: 21 },
+  subtitle: { color: '#FDE3EE', fontSize: 14, lineHeight: 21 },
   stats: { flexDirection: 'row', gap: 12, marginTop: 10 },
-  statBox: { flex: 1, backgroundColor: '#26374C', borderRadius: 16, padding: 14 },
+  statBox: { flex: 1, backgroundColor: '#A64470', borderRadius: 16, padding: 14 },
   statNumber: { color: colors.white, fontSize: 24, fontWeight: '800' },
-  statLabel: { color: '#CBD6DF', fontSize: 12 },
+  statLabel: { color: '#FCE4EE', fontSize: 12 },
   headingRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sectionEyebrow: { color: colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1.7 },
   sectionTitle: { color: colors.ink, fontSize: 25, fontWeight: '800', marginTop: 3 },
@@ -137,7 +132,7 @@ const styles = StyleSheet.create({
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
   status: { overflow: 'hidden', paddingHorizontal: 9, paddingVertical: 5, borderRadius: 8, fontSize: 11, fontWeight: '800' },
   done: { color: colors.primary, backgroundColor: colors.primarySoft },
-  pending: { color: '#9A621B', backgroundColor: colors.accentSoft },
+  pending: { color: '#9D4C70', backgroundColor: colors.accentSoft },
   date: { color: colors.muted, fontSize: 12 },
   cardTitle: { color: colors.ink, fontSize: 18, fontWeight: '800' },
   discipline: { color: colors.primary, fontSize: 13, fontWeight: '700' },

@@ -78,7 +78,7 @@ export function FormField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#9AA4AE"
+        placeholderTextColor={colors.muted}
         multiline={multiline}
         maxLength={maxLength}
         keyboardType={keyboardType}
@@ -98,14 +98,6 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: (
           <Text style={styles.retry}>Tentar novamente</Text>
         </Pressable>
       ) : null}
-    </View>
-  );
-}
-
-export function SuccessBanner({ message }: { message: string }) {
-  return (
-    <View style={styles.successBox}>
-      <Text style={styles.successText}>✓ {message}</Text>
     </View>
   );
 }
@@ -167,8 +159,6 @@ const styles = StyleSheet.create({
   },
   errorText: { color: colors.danger, fontSize: 14, lineHeight: 21 },
   retry: { color: colors.danger, fontWeight: '700', fontSize: 14 },
-  successBox: { backgroundColor: colors.primarySoft, borderRadius: 14, padding: 14 },
-  successText: { color: colors.primary, fontSize: 14, fontWeight: '700' },
   empty: {
     backgroundColor: colors.surface,
     borderRadius: 20,

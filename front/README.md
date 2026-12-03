@@ -6,7 +6,7 @@ Aplicativo móvel em **React Native, Expo e TypeScript** para gerenciar discipli
 
 - Node.js compatível com o SDK do Expo usado no projeto (Node.js 22.13 ou superior).
 - Backend em execução com PostgreSQL e tabelas criadas.
-- Expo Go no celular ou um emulador Android para abrir o aplicativo.
+- Expo Go no celular ou um emulador Android para abrir o aplicativo móvel.
 - Para usar o Chrome, as dependências web já estão incluídas no projeto.
 
 ## Como rodar
@@ -30,9 +30,11 @@ No PowerShell com execução de scripts desabilitada, use `npm.cmd ci` e `npm.cm
 
 - CRUD de disciplinas: cadastrar, listar, editar e excluir.
 - CRUD de tarefas: cadastrar, listar, editar e excluir, selecionando uma disciplina.
-- Confirmação antes de excluir e mensagem da API quando uma disciplina ainda tem tarefas.
+- Barra superior com o nome da aplicação e interface em tons de rosa.
+- Modais próprios para sucesso de cadastro e edição, confirmação de exclusão e resultado da exclusão.
+- Mensagem da API em modal quando uma disciplina ainda tem tarefas.
 - Estados de carregamento, erro e lista vazia; atualização puxando a lista para baixo.
-- Validação básica dos formulários e mensagens de sucesso.
+- Validação básica dos formulários e mensagens de erro.
 
 ## Organização
 
@@ -43,6 +45,10 @@ No PowerShell com execução de scripts desabilitada, use `npm.cmd ci` e `npm.cm
 - `src/services/api.ts`: requisições à API.
 - `src/types/`: tipos de disciplina, tarefa e entradas.
 
+## Teste manual da aplicação inteira
+
+Com PostgreSQL e API ligados, configure `EXPO_PUBLIC_API_URL=http://localhost:3000` e execute `npm.cmd run web -- --localhost` em `front`. Abra no Chrome o endereço mostrado pelo Expo. Cadastre, edite e confira uma disciplina e uma tarefa vinculada; confirme os modais de sucesso. Atualize a página e reinicie o backend para verificar que os dados permanecem. Tente excluir a disciplina antes da tarefa para conferir o modal de erro. Depois exclua a tarefa e a disciplina pelos modais. O roteiro completo, com validações e resultados esperados, está em `docs/plano.md` no workspace do projeto.
+
 ## Verificação
 
-`npm run typecheck` verifica os tipos TypeScript. Os bundles Android e web podem ser gerados com `npx expo export --platform android` e `npx expo export --platform web`. A tela inicial foi verificada no Chrome com a API local; os fluxos completos ainda precisam ser conferidos no navegador e no Expo Go ou emulador.
+`npm run typecheck` verifica os tipos TypeScript. Os bundles Android e web podem ser gerados com `npx expo export --platform android` e `npx expo export --platform web`. Os fluxos anteriores passaram na verificação manual. Depois da mudança visual e dos modais, é preciso repetir os fluxos no Chrome e no Expo Go ou emulador Android.

@@ -47,4 +47,4 @@ As requisições usam JSON. `PUT` recebe o objeto completo; campos opcionais omi
 
 ## Execução e verificação
 
-O [README do backend](../backend/README.md) explica como criar o banco, configurar `DATABASE_URL`, executar `npm run db:init` e iniciar a API. `npm test` executa testes HTTP com repositórios em memória. A verificação de persistência na instância local de PostgreSQL está pendente da configuração do arquivo `.env`.
+O [README do backend](../backend/README.md) explica como criar o banco, configurar `DATABASE_URL`, executar `npm run db:init` e iniciar a API. `npm test` executa testes HTTP com repositórios em memória. O acesso ao banco local, as tabelas e a persistência após reiniciar a API foram confirmados no roteiro manual de integração em [plano.md](plano.md#roteiro-manual-de-integração). A mudança visual do frontend não altera as rotas ou o esquema do backend.

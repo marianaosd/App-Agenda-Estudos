@@ -1,53 +1,50 @@
-# Planejamento do backend
+# Backend
 
-## Objetivo e tecnologias
+## Tecnologias e objetivo
 
-Criar uma API REST em **Node.js, Express, TypeScript e Mongoose**. O MongoDB guardará disciplinas e tarefas. A implementação ainda não começou; este documento define a estrutura e o contrato planejados.
+API REST em **Node.js, Express, TypeScript e PostgreSQL**, usando o pacote `pg` para consultas. A API oferece CRUD completo de disciplinas e tarefas, com dados persistidos em tabelas relacionais. A configuração local fica em `backend/.env`.
 
 ## Arquitetura em camadas
 
 ```text
-Requisição HTTP → routes → controllers → DTOs → services → repositories → models → MongoDB
+Requisição HTTP → routes → controllers → DTOs → services → repositories → PostgreSQL
 ```
 
-| Camada | Responsabilidade |
+| Parte | Responsabilidade |
 | --- | --- |
-| `routes/` | Definir os caminhos e métodos HTTP. |
-| `controllers/` | Receber a requisição e definir status e resposta. |
-| `dto/` | Validar e normalizar os dados de entrada e saída. |
-| `services/` | Aplicar as regras de negócio. |
-| `repositories/` | Consultar e alterar os registros no banco. |
-| `models/` | Definir os esquemas Mongoose. |
-| `middlewares/` | Tratar erros da API. |
-| `config/` | Configurar a conexão com MongoDB. |
+| `routes/` | Associar método e caminho HTTP ao controller. |
+| `controllers/` | Ler a requisição e definir status e resposta. |
+| `dto/` | Validar e normalizar os campos e formatar a resposta. |
+| `services/` | Aplicar as regras de negócio e verificar vínculos. |
+| `repositories/` | Executar consultas SQL com parâmetros. |
+| `types/` | Definir os tipos das entidades e entradas. |
+| `middlewares/` | Converter erros em respostas JSON. |
+| `config/` | Criar o pool de conexões PostgreSQL. |
+| `db/schema.sql` | Criar as tabelas e a chave estrangeira. |
 
-As pastas já existem com arquivos `.gitkeep` para poderem entrar no commit inicial. Os arquivos `.ts`, `package.json` e `tsconfig.json` serão criados na etapa de implementação.
+`backend/src/app.ts` monta a API; `backend/src/server.ts` verifica a conexão com o banco antes de iniciar a escuta. `backend/scripts/init-db.ts` aplica o esquema SQL ao banco indicado em `DATABASE_URL`.
 
-## Entidades previstas
+## Dados e regras
 
-| Campo de disciplina | Regra |
+| Tabela | Campos principais |
 | --- | --- |
-| `nome` | Texto obrigatório, até 80 caracteres |
-| `descricao` | Texto opcional, até 500 caracteres |
+| `disciplinas` | `id` UUID, `nome` obrigatório (até 80), `descricao` opcional (até 500), datas de criação e atualização |
+| `tarefas` | `id` UUID, `titulo` obrigatório (até 120), `disciplina_id` UUID, `descricao` opcional (até 500), `prazo` DATE opcional, `concluida` booleana, datas |
 
-| Campo de tarefa | Regra |
-| --- | --- |
-| `titulo` | Texto obrigatório, até 120 caracteres |
-| `disciplinaId` | ID obrigatório de uma disciplina existente |
-| `descricao` | Texto opcional, até 500 caracteres |
-| `prazo` | Data opcional no formato `AAAA-MM-DD` |
-| `concluida` | Booleano, com padrão `false` |
+A coluna `tarefas.disciplina_id` referencia `disciplinas.id` com `ON DELETE RESTRICT`. A API também verifica o vínculo e retorna `409` quando alguém tenta excluir uma disciplina com tarefas. Os IDs públicos são UUIDs. Nas respostas JSON, `disciplina_id` aparece como `disciplinaId` e `id` como `_id` para manter o contrato do aplicativo.
 
-O banco também gerará `_id`, `createdAt` e `updatedAt` para cada registro.
+## Rotas
 
-## Rotas planejadas
-
-| Método | Disciplinas | Tarefas | Resultado esperado |
+| Método | Disciplinas | Tarefas | Resultado |
 | --- | --- | --- | --- |
-| `GET` | `/api/disciplinas` | `/api/tarefas` | Listar registros |
-| `GET` | `/api/disciplinas/:id` | `/api/tarefas/:id` | Consultar um registro |
-| `POST` | `/api/disciplinas` | `/api/tarefas` | Cadastrar |
-| `PUT` | `/api/disciplinas/:id` | `/api/tarefas/:id` | Editar |
-| `DELETE` | `/api/disciplinas/:id` | `/api/tarefas/:id` | Excluir |
+| `GET` | `/api/disciplinas` | `/api/tarefas` | Lista (`200`) |
+| `GET` | `/api/disciplinas/:id` | `/api/tarefas/:id` | Registro (`200`) |
+| `POST` | `/api/disciplinas` | `/api/tarefas` | Cadastro (`201`) |
+| `PUT` | `/api/disciplinas/:id` | `/api/tarefas/:id` | Edição (`200`) |
+| `DELETE` | `/api/disciplinas/:id` | `/api/tarefas/:id` | Exclusão (`204`) |
 
-A API deverá usar JSON, retornar erros legíveis e impedir a exclusão de uma disciplina com tarefas vinculadas (`409`). A conexão com MongoDB será definida por `MONGODB_URI`, e a porta por `PORT`, conforme `.env.example`.
+As requisições usam JSON. `PUT` recebe o objeto completo; campos opcionais omitidos voltam ao padrão (`""` ou `false`). O prazo usa `AAAA-MM-DD`. Erros seguem `{ "erro": "mensagem" }`, com `400` para entrada inválida, `404` para registro ausente e `409` para conflito de vínculo.
+
+## Execução e verificação
+
+O [README do backend](../backend/README.md) explica como criar o banco, configurar `DATABASE_URL`, executar `npm run db:init` e iniciar a API. `npm test` executa testes HTTP com repositórios em memória. A verificação de persistência na instância local de PostgreSQL está pendente da configuração do arquivo `.env`.

@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-**Agenda de Estudos** será um aplicativo móvel para organizar disciplinas e tarefas de estudo. O usuário poderá cadastrar, listar, editar e excluir registros das duas entidades. O aplicativo consumirá uma API, responsável por validar e persistir os dados no MongoDB.
+**Agenda de Estudos** será um aplicativo móvel para organizar disciplinas e tarefas de estudo. O usuário poderá cadastrar, listar, editar e excluir registros das duas entidades. O aplicativo consumirá uma API, responsável por validar e persistir os dados no PostgreSQL.
 
 ## Requisitos da atividade
 
@@ -26,20 +26,26 @@ Cada tarefa pertencerá a uma disciplina existente. Para manter essa relação, 
 - Telas de lista e formulário para as duas entidades.
 - Mensagens de carregamento, erro e confirmação de exclusão.
 - Sem login ou cadastro de usuários.
-- Persistência no MongoDB, inclusive após fechar e abrir o aplicativo.
+- Persistência no PostgreSQL, inclusive após fechar e abrir o aplicativo.
 
 ## Tecnologias planejadas
 
 | Parte | Tecnologias |
 | --- | --- |
 | Frontend | React Native, Expo e TypeScript |
-| Backend | Node.js, Express, TypeScript e Mongoose |
-| Banco de dados | MongoDB |
+| Backend | Node.js, Express, TypeScript e `pg` |
+| Banco de dados | PostgreSQL |
 
 ## Organização e estado atual
 
 - `docs/`: planejamento do projeto, plano de tarefas e documentos específicos de cada parte.
 - `front/`: estrutura inicial do aplicativo.
-- `backend/`: estrutura inicial da API em camadas.
+- `backend/`: API em TypeScript com as camadas `routes`, `controllers`, `dto`, `services`, `repositories` e `models`.
 
-**Estado atual:** apenas documentação e pastas iniciais; a implementação ainda não começou. As próximas atualizações do projeto serão registradas neste documento conforme cada etapa for concluída.
+**Estado atual:** o backend implementa os dois CRUDs e passa nos testes HTTP com repositórios em memória. A persistência no PostgreSQL local será conferida após a configuração de `backend/.env`. O frontend continua na estrutura inicial. As próximas atualizações serão registradas aqui conforme cada etapa for concluída.
+
+## Evolução
+
+- **2026-12-03:** estrutura inicial e documentação organizadas; commit inicial realizado.
+- **2026-12-03:** backend em TypeScript implementado com arquitetura em camadas, dois CRUDs e testes HTTP.
+- **2026-12-03:** persistência migrada para PostgreSQL, mantendo as rotas; IDs passam a usar UUID. Adicionado esquema SQL e comando para preparar as tabelas.

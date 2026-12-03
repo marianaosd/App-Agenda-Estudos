@@ -27,6 +27,8 @@ As pastas já existem com `.gitkeep` para o commit inicial. Os arquivos do Expo 
 
 O usuário precisará cadastrar uma disciplina antes de vinculá-la a uma tarefa. Após qualquer alteração, a lista correspondente deverá refletir os dados salvos na API. Antes de excluir, o aplicativo pedirá confirmação. Se a API impedir a exclusão de uma disciplina com tarefas, o aplicativo mostrará a mensagem recebida.
 
+A API usa UUIDs como identificadores: `_id` identifica um registro e `disciplinaId` vincula a tarefa à disciplina. Esses campos serão representados como `string` nos tipos do aplicativo.
+
 ## Integração e experiência
 
 - O endereço da API será configurado por `EXPO_PUBLIC_API_URL`, conforme `.env.example`.
